@@ -19,7 +19,7 @@ import time
 from typing import Callable, List, Optional
 
 from gate_ws import Configuration, Connection, WebSocketResponse
-from gate_ws.spot import SpotOrderBookTickerChannel
+from gate_ws.spot import SpotBookTickerChannel
 
 from symbol_mapper import gate_to_binance_format
 
@@ -99,7 +99,7 @@ class GateStreamManager:
 
         for i, batch in enumerate(batches):
             conn = Connection(Configuration())
-            channel = SpotOrderBookTickerChannel(conn, self._on_ticker)
+            channel = SpotBookTickerChannel(conn, self._on_ticker)
             channel.subscribe(batch)
             task = asyncio.create_task(conn.run(), name=f"gate_ws_batch_{i}")
             self._tasks.append(task)
